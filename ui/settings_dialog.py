@@ -4,7 +4,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
 from core import settings
-from ui._common import center_on_screen
+from ui._common import center_on_screen, bring_to_front
 
 
 def open_dialog(root: tk.Tk, on_changed=None):
@@ -86,3 +86,6 @@ def open_dialog(root: tk.Tk, on_changed=None):
     ttk.Button(btns, text="저장", command=save).pack(side="right")
     ttk.Button(btns, text="취소", command=win.destroy).pack(
         side="right", padx=6)
+
+    win.protocol("WM_DELETE_WINDOW", win.destroy)
+    bring_to_front(win)

@@ -6,7 +6,8 @@ from tkinter import ttk, messagebox, scrolledtext
 
 from core import settings
 from client import sender
-from ui._common import parse_ip_port, make_ip_combobox, center_on_screen
+from ui._common import (parse_ip_port, make_ip_combobox,
+                        center_on_screen, bring_to_front)
 
 
 def open_dialog(root: tk.Tk):
@@ -26,7 +27,6 @@ def open_dialog(root: tk.Tk):
     ttk.Label(frm, text="메모 내용").pack(anchor="w")
     txt = scrolledtext.ScrolledText(frm, height=10, wrap="word")
     txt.pack(fill="both", expand=True, pady=(2, 10))
-    txt.focus_set()
 
     status = ttk.Label(frm, text="", foreground="gray")
     status.pack(anchor="w")
@@ -81,3 +81,7 @@ def open_dialog(root: tk.Tk):
 
     send_btn.config(command=do_send)
     win.bind("<Control-Return>", lambda _e: do_send())
+
+    win.protocol("WM_DELETE_WINDOW", win.destroy)
+    bring_to_front(win)
+    txt.focus_set()

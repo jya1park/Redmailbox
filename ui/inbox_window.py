@@ -7,7 +7,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 from core import history, settings
-from ui._common import center_on_screen, format_size
+from ui._common import center_on_screen, format_size, bring_to_front
 
 
 def _open_path(path: str):
@@ -104,4 +104,7 @@ def open_window(root: tk.Tk):
     ttk.Button(bar, text="닫기", command=win.destroy).pack(side="right")
 
     load()
+
+    win.protocol("WM_DELETE_WINDOW", win.destroy)
+    bring_to_front(win)
     return win

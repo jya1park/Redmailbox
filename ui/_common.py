@@ -49,6 +49,28 @@ def center_on_screen(win: tk.Toplevel, width: int, height: int):
     win.geometry(f"{width}x{height}+{x}+{y}")
 
 
+def bring_to_front(win: tk.Toplevel) -> None:
+    """다이얼로그를 화면 앞으로 강제. 숨겨진 root + pystray 콜백 환경에서
+    Windows가 새 Toplevel에 포커스를 주지 않아 '바로 닫힌 것처럼' 보이는
+    문제 회피."""
+    try:
+        win.deiconify()
+        win.lift()
+        win.attributes("-topmost", True)
+        win.after(200, lambda: _safe_unset_topmost(win))
+        win.focus_force()
+    except tk.TclError:
+        pass
+
+
+def _safe_unset_topmost(win: tk.Toplevel) -> None:
+    try:
+        if win.winfo_exists():
+            win.attributes("-topmost", False)
+    except tk.TclError:
+        pass
+
+
 def format_size(n: int) -> str:
     units = ["B", "KB", "MB", "GB", "TB"]
     f = float(n)

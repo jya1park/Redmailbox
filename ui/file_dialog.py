@@ -9,7 +9,7 @@ from tkinter import ttk, filedialog, messagebox
 from core import settings
 from client import sender
 from ui._common import (parse_ip_port, make_ip_combobox,
-                        center_on_screen, format_size)
+                        center_on_screen, format_size, bring_to_front)
 
 
 def open_dialog(root: tk.Tk):
@@ -118,3 +118,6 @@ def open_dialog(root: tk.Tk):
         threading.Thread(target=worker, daemon=True).start()
 
     send_btn.config(command=do_send)
+
+    win.protocol("WM_DELETE_WINDOW", win.destroy)
+    bring_to_front(win)
